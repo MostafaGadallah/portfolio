@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://mostafa-gadallah.lovable.app/sitemap.xml
+Sitemap: https://mostafa-gadallah.vercel.app/sitemap.xml

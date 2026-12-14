@@ -785,7 +785,7 @@ function HomePage() {
               <a href="#projects" className="btn btn-primary">
                 View My Projects <ArrowRight size={16} />
               </a>
-              <a href="https://drive.google.com/file/d/1gI3mET3aLzf7QFTegt34kakNQhCE0IO-/view?usp=drivesdk" className="btn btn-secondary">
+              <a href="/Mostafa-Gadallah-Full-Stack-Resume.pdf" target="_blank" rel="noreferrer" className="btn btn-secondary">
                 Download CV
               </a>
               <a href="#contact" className="btn btn-ghost">
@@ -806,10 +806,10 @@ function HomePage() {
             </div>
 
             <div className="tech-indicators" aria-label="Technology stack overview">
-              <span>Laravel</span>
               <span>Node.js</span>
-              <span>Prisma</span>
+              <span>Express.js</span>
               <span>PostgreSQL</span>
+              <span>Prisma</span>
               <span>React</span>
             </div>
           </div>
@@ -1168,7 +1168,7 @@ function HomePage() {
                 <BriefcaseBusiness size={18} />
                 <div>
                   <span>Portfolio</span>
-                  <a href="https://mostafa-gadallah.lovable.app" target="_blank" rel="noreferrer">mostafa-gadallah.lovable.app</a>
+                  <a href="https://mostafa-gadallah.vercel.app" target="_blank" rel="noreferrer">mostafa-gadallah.vercel.app</a>
                 </div>
               </div>
             </div>

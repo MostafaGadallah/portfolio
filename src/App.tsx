@@ -358,7 +358,7 @@ const projects: Project[] = [
     tag: 'Personal finance tracking',
     summary: 'Mobile expense management application built with Expo to organize personal spending and financial records.',
     description: 'A mobile application project focused on personal expense tracking and accessible financial management workflows.',
-    image: '',
+    image: '/images/projects/expense-manager.jpg',
     category: ['Mobile', 'Finance'],
     tech: ['React Native', 'Expo', 'TypeScript'],
     keyFeatures: ['Expense tracking', 'Expense organization', 'Mobile interface'],

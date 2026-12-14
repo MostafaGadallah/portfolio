@@ -513,7 +513,6 @@ const certifications = [
   { title: 'DECI', subtitle: 'Level 2', detail: 'November 2023', date: 'Training participation' },
   { title: 'DECI', subtitle: 'Level 3 – Web Development', detail: 'October 2024', date: 'Web development training' },
   { title: 'Cisco Networking Academy', subtitle: 'Cybersecurity Essentials', detail: 'Training participation', date: 'Cybersecurity' },
-  { title: 'Phronesis', subtitle: 'Generative AI Cohort 01', detail: 'AI cohort', date: 'Generative AI learning' },
   { title: 'CodeMZ', subtitle: 'Python & AI Agents', detail: 'AI agents learning', date: 'Technical training' },
   { title: 'Creativa', subtitle: 'Machine Learning', detail: 'ML fundamentals', date: 'Machine learning track' },
   { title: 'ITIDA / eYouth', subtitle: 'Freelancing', detail: 'Career training', date: 'Professional skills' },
@@ -538,8 +537,8 @@ const volunteerActivities = [
     description: 'Support around technical coordination, logistics, team collaboration, and practical problem solving.',
   },
   {
-    org: 'GDG / GDGoC Helwan',
-    role: 'Community support and event participation',
+    org: 'GDG / GDGoC NCTU',
+    role: 'Web Core Team',
     description: 'Developer community involvement through events, technical support, and community activities.',
   },
 ]

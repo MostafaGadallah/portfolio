@@ -155,7 +155,7 @@ const experience = [
     ],
   },
   {
-    company: 'Digital Egypt Pioneers Initiative / MCIT',
+    company: 'DEPI - Digital Egypt Pioneers Initiative (MCIT)',
     role: 'Junior Data Analyst Trainee',
     period: '6 months',
     details: [
@@ -508,8 +508,6 @@ const projects: Project[] = [
 
 const certifications = [
   { title: 'NTI – ITIDA', subtitle: 'Python Training', detail: '120 hours • Score: 94.5%', date: '12 July 2026 – 06 August 2026' },
-  { title: 'CIB', subtitle: 'Generative AI Summer Internship', detail: 'July 2026', date: 'Professional AI learning' },
-  { title: 'CIB', subtitle: 'Banking Ecosystem Training', detail: '10/10', date: 'CIB Day 1 Banking Ecosystem' },
   { title: 'DECI', subtitle: 'Level 2', detail: 'November 2023', date: 'Training participation' },
   { title: 'DECI', subtitle: 'Level 3 – Web Development', detail: 'October 2024', date: 'Web development training' },
   { title: 'Cisco Networking Academy', subtitle: 'Cybersecurity Essentials', detail: 'Training participation', date: 'Cybersecurity' },

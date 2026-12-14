@@ -1166,13 +1166,6 @@ function HomePage() {
                   <a href="https://www.linkedin.com/in/mostafa-gadallah/" target="_blank" rel="noreferrer">linkedin.com/in/mostafa-gadallah</a>
                 </div>
               </div>
-              <div className="contact-item">
-                <BriefcaseBusiness size={18} />
-                <div>
-                  <span>Portfolio</span>
-                  <a href="https://mostafa-gadallah.vercel.app" target="_blank" rel="noreferrer">mostafa-gadallah.vercel.app</a>
-                </div>
-              </div>
             </div>
 
             <ContactForm />

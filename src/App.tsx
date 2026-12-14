@@ -206,7 +206,7 @@ const projects: Project[] = [
     tag: 'AI-powered customer support',
     summary: 'AI customer support application designed to assist users with customer inquiries and support workflows.',
     description: 'An AI-focused project exploring automated customer support workflows.',
-    image: '/images/projects/project-placeholder-2.svg',
+    image: '/images/projects/ai-customer-support.jpg',
     category: ['AI', 'Backend', 'Full Stack'],
     tech: ['AI', 'API'],
     keyFeatures: ['AI-assisted support', 'Customer inquiry handling'],
@@ -225,7 +225,7 @@ const projects: Project[] = [
     tag: 'AI-powered resume analysis',
     summary: 'Resume analysis platform combining a frontend application, AI-generated feedback, and PostgreSQL-backed storage.',
     description: 'A full-stack AI project applying generative AI to practical resume review workflows.',
-    image: '/images/projects/ai.png',
+    image: '/images/projects/ai-resume-analyzer.jpg',
     category: ['AI', 'Full Stack', 'Backend'],
     tech: ['React', 'Node.js', 'Express.js', 'PostgreSQL', 'Gemini API'],
     keyFeatures: ['Resume analysis', 'AI-generated feedback', 'Full-stack architecture', 'PostgreSQL integration'],
@@ -244,7 +244,7 @@ const projects: Project[] = [
     tag: 'Backend API gateway',
     summary: 'Developer-focused API gateway project intended to organize API access and backend request handling.',
     description: 'A backend project focused on API access management and gateway workflows.',
-    image: '/images/projects/api.png',
+    image: '/images/projects/api-gateway-platform.jpg',
     category: ['Backend', 'API'],
     tech: ['Node.js', 'Express.js', 'REST API'],
     keyFeatures: ['API request handling', 'Centralized API access'],
@@ -263,7 +263,7 @@ const projects: Project[] = [
     tag: 'Backend reliability and monitoring',
     summary: 'API monitoring dashboard with server testing, database integration, Dockerized PostgreSQL, and operational visibility.',
     description: 'A monitoring project focused on API health, backend reliability, and dashboard-based service visibility.',
-    image: '/images/projects/api.png',
+    image: '/images/projects/api-monitoring.jpg',
     category: ['Backend', 'API', 'Full Stack'],
     tech: ['React', 'Express.js', 'PostgreSQL', 'Prisma', 'Docker'],
     keyFeatures: ['Monitoring dashboard', 'Server tests', 'Database integration', 'Dockerized PostgreSQL', 'Health monitoring'],
@@ -282,7 +282,7 @@ const projects: Project[] = [
     tag: 'Student campus platform',
     summary: 'Student-focused application designed to bring useful campus information and student workflows together.',
     description: 'A campus companion project focused on organizing student-facing information and campus-related activities.',
-    image: '/images/projects/project-placeholder-1.svg',
+    image: '',
     category: ['Full Stack', 'Student Platform'],
     tech: ['React', 'Node.js', 'Express.js', 'REST API'],
     keyFeatures: ['Campus information', 'Student-focused workflows'],
@@ -301,7 +301,7 @@ const projects: Project[] = [
     tag: 'Logistics and delivery tracking',
     summary: 'Delivery tracking system with customer, driver, and admin roles, JWT authentication, role-based access control, and delivery workflows.',
     description: 'A logistics application focused on delivery lifecycle management, shipment tracking, and multi-role backend operations.',
-    image: '/images/projects/project-placeholder-2.svg',
+    image: '',
     category: ['Backend', 'Mobile', 'Real-Time'],
     tech: ['Node.js', 'Express.js', 'Prisma', 'PostgreSQL', 'JWT', 'Zod', 'Socket.IO', 'React Native', 'Expo'],
     keyFeatures: ['Customer role', 'Driver role', 'Admin role', 'JWT authentication', 'RBAC', 'Tracking numbers', 'Delivery lifecycle'],
@@ -320,7 +320,7 @@ const projects: Project[] = [
     tag: 'Full-stack commerce platform',
     summary: 'E-commerce application with authentication, product catalog, shopping cart, orders, reviews, and admin workflows.',
     description: 'A full-stack commerce system focused on backend business logic, database modeling, authentication, and API validation.',
-    image: '/images/projects/ecommerce.png',
+    image: '/images/projects/ecommerce.jpg',
     category: ['Full Stack', 'Backend', 'API'],
     tech: ['React', 'Vite', 'TypeScript', 'Express.js', 'Prisma', 'PostgreSQL', 'JWT', 'bcrypt', 'Zod'],
     keyFeatures: ['Authentication', 'Categories', 'Products', 'Cart', 'Orders', 'Reviews', 'Admin management', 'Backend validation'],
@@ -339,7 +339,7 @@ const projects: Project[] = [
     tag: 'Event planning and management',
     summary: 'Event management application intended to organize events and support event-related workflows.',
     description: 'A project focused on structuring event information and managing event operations through an application interface.',
-    image: '/images/projects/project-placeholder-3.svg',
+    image: '/images/projects/event-management-platform.jpg',
     category: ['Full Stack', 'Backend'],
     tech: ['React', 'Node.js', 'Express.js', 'REST API'],
     keyFeatures: ['Event information management', 'Event-related workflows'],
@@ -358,7 +358,7 @@ const projects: Project[] = [
     tag: 'Personal finance tracking',
     summary: 'Mobile expense management application built with Expo to organize personal spending and financial records.',
     description: 'A mobile application project focused on personal expense tracking and accessible financial management workflows.',
-    image: '/images/projects/expence.png',
+    image: '',
     category: ['Mobile', 'Finance'],
     tech: ['React Native', 'Expo', 'TypeScript'],
     keyFeatures: ['Expense tracking', 'Expense organization', 'Mobile interface'],
@@ -377,7 +377,7 @@ const projects: Project[] = [
     tag: 'AI-assisted gym management',
     summary: 'Gym management project concept combining fitness-related workflows with potential AI-assisted features.',
     description: 'An application concept for organizing gym-related information and exploring AI-assisted fitness workflows.',
-    image: '/images/projects/ai.png',
+    image: '/images/projects/gym-management-ai.jpg',
     category: ['AI', 'Full Stack'],
     tech: ['AI', 'REST API'],
     keyFeatures: ['Gym management workflows', 'AI-assisted functionality'],
@@ -396,7 +396,7 @@ const projects: Project[] = [
     tag: 'Career application management',
     summary: 'Application tracking project intended to organize job opportunities and monitor application progress.',
     description: 'A career management application focused on keeping job application information organized.',
-    image: '/images/projects/project-placeholder-4.svg',
+    image: '/images/projects/job-application-tracker.jpg',
     category: ['Full Stack', 'Productivity'],
     tech: ['React', 'Node.js', 'Express.js', 'REST API'],
     keyFeatures: ['Application tracking', 'Job status organization'],
@@ -415,7 +415,7 @@ const projects: Project[] = [
     tag: 'Digital learning platform',
     summary: 'Learning platform project intended to organize educational content and learning-related workflows.',
     description: 'An LMS-oriented application focused on structuring learning resources and course-related activities.',
-    image: '/images/projects/project-placeholder-5.svg',
+    image: '/images/projects/learning-management-system.jpg',
     category: ['Full Stack', 'Education'],
     tech: ['React', 'Node.js', 'Express.js', 'REST API'],
     keyFeatures: ['Learning content organization', 'Course-related workflows'],
@@ -434,7 +434,7 @@ const projects: Project[] = [
     tag: 'Project and task organization',
     summary: 'Project management application intended to organize project information, tasks, and team workflows.',
     description: 'A productivity project focused on organizing work and making project-related information easier to manage.',
-    image: '/images/projects/api.png',
+    image: '/images/projects/project-management-app.jpg',
     category: ['Full Stack', 'Productivity'],
     tech: ['React', 'Node.js', 'Express.js', 'REST API'],
     keyFeatures: ['Project organization', 'Task management workflows'],
@@ -453,7 +453,7 @@ const projects: Project[] = [
     tag: 'Real-time messaging',
     summary: 'Chat application project focused on real-time communication and messaging workflows.',
     description: 'A communication application concept focused on exchanging messages with real-time updates.',
-    image: '/images/projects/chat.png',
+    image: '',
     category: ['Real-Time', 'Backend', 'Full Stack'],
     tech: ['Node.js', 'Express.js', 'Socket.IO'],
     keyFeatures: ['Messaging workflows', 'Real-time communication'],
@@ -472,7 +472,7 @@ const projects: Project[] = [
     tag: 'Social networking backend',
     summary: 'Social media backend project focused on API-driven interactions and social application workflows.',
     description: 'A backend-oriented social platform project centered on organizing social data and API operations.',
-    image: '/images/projects/social-media.png',
+    image: '/images/projects/social-media.jpg',
     category: ['Backend', 'API'],
     tech: ['Node.js', 'Express.js', 'REST API'],
     keyFeatures: ['Social application APIs', 'Data management workflows'],
@@ -491,7 +491,7 @@ const projects: Project[] = [
     tag: 'Link management API',
     summary: 'Backend API project for creating and managing shortened URLs.',
     description: 'A backend-focused application exploring URL generation, link management, and HTTP redirect workflows.',
-    image: '/images/projects/api.png',
+    image: '',
     category: ['Backend', 'API'],
     tech: ['Node.js', 'Express.js', 'REST API'],
     keyFeatures: ['URL shortening', 'Short-link management', 'Redirect workflows'],
@@ -623,9 +623,11 @@ function ProjectCard({ project }: { project: Project }) {
 
   return (
     <article className="project-card">
-      <div className="project-image-wrap">
-        <img src={project.image} alt={`${project.name} preview`} className="project-image" />
-      </div>
+      {project.image ? (
+        <div className="project-image-wrap">
+          <img src={project.image} alt={`${project.name} interface`} className="project-image" loading="lazy" />
+        </div>
+      ) : null}
       <div className="project-content">
         <span className="project-tag">{project.tag}</span>
         <h3>{project.name}</h3>

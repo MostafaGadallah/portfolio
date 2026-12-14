@@ -322,6 +322,13 @@
   border-top: 1px solid var(--border);
 }
 
+/* .section's shorthand would otherwise wipe the container gutters */
+.section.container,
+.hero-section.container {
+  padding-left: 28px;
+  padding-right: 28px;
+}
+
 .section-header {
   max-width: 760px;
   margin-bottom: 52px;
@@ -348,8 +355,8 @@
 
 .about-grid {
   display: grid;
-  grid-template-columns: minmax(0, 1.4fr) minmax(0, 0.9fr);
-  gap: 56px;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+  gap: 44px;
   align-items: start;
 }
 
@@ -372,9 +379,27 @@
 .info-panel dl {
   margin: 0;
   display: grid;
-  grid-template-columns: auto 1fr;
-  gap: 12px 20px;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0;
   font-size: 0.92rem;
+}
+
+.info-panel dl > div {
+  display: grid;
+  grid-template-columns: minmax(0, 152px) minmax(0, 1fr);
+  gap: 4px 20px;
+  align-items: baseline;
+  padding: 10px 0;
+  border-top: 1px solid var(--border);
+}
+
+.info-panel dl > div:first-child {
+  border-top: 0;
+  padding-top: 0;
+}
+
+.info-panel dl > div:last-child {
+  padding-bottom: 0;
 }
 
 .info-panel dt {
@@ -1291,6 +1316,12 @@
     padding: 0 20px;
   }
 
+  .section.container,
+  .hero-section.container {
+    padding-left: 20px;
+    padding-right: 20px;
+  }
+
   .nav-toggle {
     display: inline-flex;
   }
@@ -1366,6 +1397,15 @@
 
   .project-content {
     padding: 20px;
+  }
+
+  .info-panel dl > div {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 2px;
+  }
+
+  .info-panel dt {
+    padding-top: 0;
   }
 }
 

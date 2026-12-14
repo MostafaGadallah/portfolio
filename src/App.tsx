@@ -263,7 +263,7 @@ const projects: Project[] = [
     tag: 'Backend reliability and monitoring',
     summary: 'API monitoring dashboard with server testing, database integration, Dockerized PostgreSQL, and operational visibility.',
     description: 'A monitoring project focused on API health, backend reliability, and dashboard-based service visibility.',
-    image: '/images/projects/api-monitoring.jpg',
+    image: '',
     category: ['Backend', 'API', 'Full Stack'],
     tech: ['React', 'Express.js', 'PostgreSQL', 'Prisma', 'Docker'],
     keyFeatures: ['Monitoring dashboard', 'Server tests', 'Database integration', 'Dockerized PostgreSQL', 'Health monitoring'],

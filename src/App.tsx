@@ -520,15 +520,17 @@ const certifications = [
   { title: 'HumaVolve', subtitle: 'Backend PHP Laravel', detail: 'Backend training', date: 'Laravel learning' },
 ]
 
-const volunteerActivities = [
+const volunteerActivities: { org: string; role: string; description: string; period?: string }[] = [
   {
     org: 'EMP',
     role: 'Head of the Central IT Chapter',
+    period: 'Oct 2026 – Present',
     description: "Heads the chapter's IT team and runs its technical work.",
   },
   {
     org: 'MSP',
     role: 'Head of the Front-End Committee',
+    period: 'Oct 2026 – Present',
     description: 'Leads the Front-End Committee and its technical work.',
   },
   {
@@ -1113,7 +1115,10 @@ function HomePage() {
             {volunteerActivities.map((item) => (
               <article key={item.org} className="vol-card">
                 <HeartHandshake size={20} />
-                <h3>{item.org}</h3>
+                <div className="vol-head">
+                  <h3>{item.org}</h3>
+                  {item.period ? <span className="vol-period">{item.period}</span> : null}
+                </div>
                 <p className="vol-role">{item.role}</p>
                 <p>{item.description}</p>
               </article>

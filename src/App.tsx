@@ -522,14 +522,19 @@ const certifications = [
 
 const volunteerActivities = [
   {
-    org: 'Resala Charity Market',
-    role: 'Volunteer & community support',
-    description: 'Community service and support-oriented involvement with a focus on teamwork and responsibility.',
+    org: 'EMP',
+    role: 'Head of the Central IT Chapter',
+    description: "Heads the chapter's IT team and runs its technical work.",
   },
   {
-    org: 'Egyptian Red Crescent',
-    role: 'Volunteer participation',
-    description: 'Community engagement and service-oriented involvement in humanitarian activities.',
+    org: 'MSP',
+    role: 'Head of the Front-End Committee',
+    description: 'Leads the Front-End Committee and its technical work.',
+  },
+  {
+    org: 'GDG / GDGoC NCTU',
+    role: 'Web Core Team',
+    description: 'Developer community involvement through events, technical support, and community activities.',
   },
   {
     org: '180 Daraga',
@@ -537,9 +542,14 @@ const volunteerActivities = [
     description: 'Support around technical coordination, logistics, team collaboration, and practical problem solving.',
   },
   {
-    org: 'GDG / GDGoC NCTU',
-    role: 'Web Core Team',
-    description: 'Developer community involvement through events, technical support, and community activities.',
+    org: 'Egyptian Red Crescent',
+    role: 'Volunteer participation',
+    description: 'Community engagement and service-oriented involvement in humanitarian activities.',
+  },
+  {
+    org: 'Resala Charity Market',
+    role: 'Volunteer & community support',
+    description: 'Community service and support-oriented involvement with a focus on teamwork and responsibility.',
   },
 ]
 

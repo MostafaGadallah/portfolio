@@ -19,8 +19,9 @@ import {
 } from 'lucide-react'
 import { useEffect, useState } from 'react'
 import { useForm } from 'react-hook-form'
-import { BrowserRouter, Link, Route, Routes, useParams } from 'react-router-dom'
+import { BrowserRouter, Link, Route, Routes, useLocation, useParams } from 'react-router-dom'
 import { z } from 'zod'
+import { useRevealMotion } from './motion'
 import './App.css'
 
 type ThemeMode = 'light' | 'dark'
@@ -679,9 +680,44 @@ function ProjectCard({ project }: { project: Project }) {
 
 function Navbar() {
   const [isOpen, setIsOpen] = useState(false)
+  const [scrolled, setScrolled] = useState(false)
+  const [activeHref, setActiveHref] = useState('#home')
+
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 8)
+    onScroll()
+    window.addEventListener('scroll', onScroll, { passive: true })
+    return () => window.removeEventListener('scroll', onScroll)
+  }, [])
+
+  useEffect(() => {
+    const sections = navItems
+      .map((item) => document.getElementById(item.href.slice(1)))
+      .filter((section): section is HTMLElement => section !== null)
+
+    if (sections.length === 0 || typeof IntersectionObserver === 'undefined') {
+      return
+    }
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        const current = entries
+          .filter((entry) => entry.isIntersecting)
+          .sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0]
+
+        if (current) {
+          setActiveHref(`#${current.target.id}`)
+        }
+      },
+      { rootMargin: '-40% 0px -55% 0px', threshold: 0 },
+    )
+
+    sections.forEach((section) => observer.observe(section))
+    return () => observer.disconnect()
+  }, [])
 
   return (
-    <header className="site-header">
+    <header className={`site-header${scrolled ? ' is-scrolled' : ''}`}>
       <nav className="nav container" aria-label="Main navigation">
         <Link to="/" className="brand" aria-label="Mostafa Mahmoud home">
           <span className="brand-mark">MM</span>
@@ -701,7 +737,13 @@ function Navbar() {
         <div className={`nav-panel ${isOpen ? 'is-open' : ''}`}>
           <div className="nav-links">
             {navItems.map((item) => (
-              <a key={item.label} href={item.href} onClick={() => setIsOpen(false)}>
+              <a
+                key={item.label}
+                href={item.href}
+                onClick={() => setIsOpen(false)}
+                className={activeHref === item.href ? 'is-active' : undefined}
+                aria-current={activeHref === item.href ? 'true' : undefined}
+              >
                 {item.label}
               </a>
             ))}
@@ -1348,9 +1390,30 @@ function ProjectDetailsPage() {
   )
 }
 
+function ScrollToTop() {
+  const { pathname, hash } = useLocation()
+
+  useEffect(() => {
+    if (hash) {
+      const target = document.getElementById(hash.slice(1))
+      if (target) {
+        window.requestAnimationFrame(() => target.scrollIntoView({ block: 'start' }))
+        return
+      }
+    }
+
+    window.scrollTo({ top: 0, left: 0 })
+  }, [pathname, hash])
+
+  return null
+}
+
 function App() {
+  useRevealMotion()
+
   return (
     <BrowserRouter>
+      <ScrollToTop />
       <Routes>
         <Route path="/" element={<HomePage />} />
         <Route path="/projects/:slug" element={<ProjectDetailsPage />} />

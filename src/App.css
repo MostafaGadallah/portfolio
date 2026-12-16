@@ -88,17 +88,33 @@
 }
 
 .nav-links a {
+  position: relative;
   font-size: 0.82rem;
   letter-spacing: 0.02em;
   color: var(--text-soft);
-  padding-bottom: 2px;
-  border-bottom: 1px solid transparent;
-  transition: color 0.15s ease, border-color 0.15s ease;
+  padding-bottom: 4px;
+  transition: color 0.15s ease;
+}
+
+.nav-links a::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 1px;
+  background: currentColor;
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 0.22s ease, background-color 0.22s ease;
 }
 
 .nav-links a:hover {
   color: var(--text-strong);
-  border-bottom-color: var(--text-strong);
+}
+
+.nav-links a:hover::after {
+  transform: scaleX(1);
 }
 
 .nav-actions {
@@ -1448,7 +1464,11 @@
 
 .nav-links a.is-active {
   color: var(--text-strong);
-  border-bottom-color: var(--accent);
+}
+
+.nav-links a.is-active::after {
+  transform: scaleX(1);
+  background: var(--accent);
 }
 
 .btn {
@@ -1550,5 +1570,43 @@ html.motion-ready .timeline-item.is-revealed .timeline-dot {
   html.motion-ready .reveal {
     opacity: 1;
     transform: none;
+  }
+}
+
+/* hairline rows and chips answer the pointer, quietly */
+.cert-card,
+.vol-card,
+.service-card,
+.achievement-item {
+  transition: border-top-color 0.18s ease;
+}
+
+.cert-card:hover,
+.vol-card:hover,
+.service-card:hover,
+.achievement-item:hover {
+  border-top-color: var(--border-strong);
+}
+
+.skill-badge {
+  transition: border-color 0.16s ease, color 0.16s ease;
+}
+
+.skill-badge:hover {
+  border-color: var(--border-strong);
+}
+
+.theme-toggle:hover {
+  color: var(--text-strong);
+  border-color: var(--border-strong);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html.theme-switching,
+  html.theme-switching * {
+    transition:
+      background-color 0.26s ease,
+      color 0.26s ease,
+      border-color 0.26s ease !important;
   }
 }

@@ -51,6 +51,7 @@ type Project = {
   summary: string
   description: string
   image: string
+  mark?: string
   category: string[]
   tech: string[]
   keyFeatures: string[]
@@ -282,6 +283,7 @@ const projects: Project[] = [
     tag: 'Backend reliability and monitoring',
     summary: 'API monitoring dashboard with server testing, database integration, Dockerized PostgreSQL, and operational visibility.',
     description: 'A monitoring project focused on API health, backend reliability, and dashboard-based service visibility.',
+    mark: '/images/marks/api-monitoring.svg',
     image: '/images/projects/api-monitoring.jpg',
     category: ['Backend', 'API', 'Full Stack'],
     tech: ['React', 'Express.js', 'PostgreSQL', 'Prisma', 'Docker'],
@@ -301,7 +303,8 @@ const projects: Project[] = [
     tag: 'Student campus platform',
     summary: 'Student-focused application designed to bring useful campus information and student workflows together.',
     description: 'A campus companion project focused on organizing student-facing information and campus-related activities.',
-    image: '',
+    mark: '/images/marks/campus-companion.svg',
+    image: '/images/projects/campus-companion.jpg',
     category: ['Full Stack', 'Student Platform'],
     tech: ['React', 'Node.js', 'Express.js', 'REST API'],
     keyFeatures: ['Campus information', 'Student-focused workflows'],
@@ -320,6 +323,7 @@ const projects: Project[] = [
     tag: 'Logistics and delivery tracking',
     summary: 'Delivery tracking system with customer, driver, and admin roles, JWT authentication, role-based access control, and delivery workflows.',
     description: 'A logistics application focused on delivery lifecycle management, shipment tracking, and multi-role backend operations.',
+    mark: '/images/marks/delivery-tracking-app.svg',
     image: '',
     category: ['Backend', 'Mobile', 'Real-Time'],
     tech: ['Node.js', 'Express.js', 'Prisma', 'PostgreSQL', 'JWT', 'Zod', 'Socket.IO', 'React Native', 'Expo'],
@@ -472,6 +476,7 @@ const projects: Project[] = [
     tag: 'Real-time messaging',
     summary: 'Chat application project focused on real-time communication and messaging workflows.',
     description: 'A communication application concept focused on exchanging messages with real-time updates.',
+    mark: '/images/marks/realtime-chat.svg',
     image: '',
     category: ['Real-Time', 'Backend', 'Full Stack'],
     tech: ['Node.js', 'Express.js', 'Socket.IO'],
@@ -510,6 +515,7 @@ const projects: Project[] = [
     tag: 'Link management API',
     summary: 'Backend API project for creating and managing shortened URLs.',
     description: 'A backend-focused application exploring URL generation, link management, and HTTP redirect workflows.',
+    mark: '/images/marks/url-shortener-api.svg',
     image: '/images/projects/url-shortener-api.jpg',
     category: ['Backend', 'API'],
     tech: ['Node.js', 'Express.js', 'REST API'],
@@ -662,6 +668,13 @@ function ProjectCard({ project }: { project: Project }) {
         </div>
       ) : null}
       <div className="project-content">
+        {project.mark ? (
+          <span
+            className="project-mark"
+            aria-hidden="true"
+            style={{ WebkitMaskImage: `url(${project.mark})`, maskImage: `url(${project.mark})` }}
+          />
+        ) : null}
         <span className="project-tag">{project.tag}</span>
         <h3>{project.name}</h3>
         <p>{project.summary}</p>

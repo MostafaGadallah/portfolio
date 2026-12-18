@@ -1745,3 +1745,19 @@ html.motion-ready .timeline-item.is-revealed .timeline-dot {
     display: none;
   }
 }
+
+/* ------------------------------------------------- project marks */
+
+.project-mark {
+  display: block;
+  width: 26px;
+  height: 26px;
+  margin-bottom: 14px;
+  background-color: var(--accent);
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+  -webkit-mask-position: center;
+  mask-position: center;
+  -webkit-mask-size: contain;
+  mask-size: contain;
+}

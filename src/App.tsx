@@ -21,6 +21,7 @@ import { BrowserRouter, Link, Route, Routes, useLocation, useParams } from 'reac
 import { z } from 'zod'
 import { useRevealMotion } from './motion'
 import HeroScene from './HeroScene'
+import ScrollOrbs from './ScrollOrbs'
 import './App.css'
 
 // Official brand marks, drawn from their published logo paths so the icons read as
@@ -964,6 +965,7 @@ function HomePage() {
 
   return (
     <>
+      <ScrollOrbs />
       <Navbar />
 
       <main>

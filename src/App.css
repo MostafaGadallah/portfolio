@@ -1141,15 +1141,15 @@
 
 .site-footer {
   border-top: 1px solid var(--border);
-  padding: 48px 0 40px;
+  padding: 44px 0 26px;
   margin-top: 0;
 }
 
 .footer-grid {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-  gap: 40px;
-  align-items: start;
+  display: flex;
+  flex-direction: column;
+  gap: 26px;
+  align-items: flex-start;
 }
 
 .site-footer h3 {
@@ -1168,7 +1168,15 @@
 .footer-links {
   display: flex;
   flex-wrap: wrap;
-  gap: 8px 22px;
+  gap: 10px 24px;
+}
+
+@media (min-width: 900px) {
+  .footer-links {
+    flex-wrap: nowrap;
+    gap: 10px 26px;
+    white-space: nowrap;
+  }
 }
 
 .footer-links a {
@@ -1187,8 +1195,8 @@
   justify-content: space-between;
   gap: 20px;
   flex-wrap: wrap;
-  margin-top: 40px;
-  padding-top: 22px;
+  margin-top: 26px;
+  padding-top: 18px;
   border-top: 1px solid var(--border);
 }
 
@@ -1760,4 +1768,40 @@ html.motion-ready .timeline-item.is-revealed .timeline-dot {
   mask-position: center;
   -webkit-mask-size: contain;
   mask-size: contain;
+}
+
+/* ------------------------------------------------ scroll depth layer */
+
+.scroll-orbs {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.scroll-orbs span {
+  position: absolute;
+  display: block;
+  border-radius: 50%;
+  filter: blur(46px);
+  will-change: transform, opacity;
+  transform-origin: 50% 50%;
+}
+
+@media (max-width: 899px), (prefers-reduced-motion: reduce) {
+  .scroll-orbs {
+    display: none;
+  }
+}
+
+.page-shell {
+  position: relative;
+}
+
+.site-header,
+main,
+.site-footer {
+  position: relative;
+  z-index: 1;
 }

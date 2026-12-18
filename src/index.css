@@ -10,8 +10,10 @@
   --secondary: #5b6067;
   --border: rgba(19, 21, 26, 0.14);
   --border-strong: rgba(19, 21, 26, 0.28);
-  --shadow-soft: none;
+  --shadow-soft: 0 1px 2px rgba(19, 21, 26, 0.04), 0 12px 28px -18px rgba(19, 21, 26, 0.35);
+  --shadow-lift: 0 2px 4px rgba(19, 21, 26, 0.05), 0 22px 44px -24px rgba(19, 21, 26, 0.42);
   --radius: 4px;
+  --radius-card: 14px;
   --serif: 'Iowan Old Style', 'Palatino Linotype', 'Book Antiqua', Georgia, serif;
   --sans: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
   --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace;
@@ -30,7 +32,8 @@
   --secondary: #a6abb2;
   --border: rgba(243, 242, 238, 0.16);
   --border-strong: rgba(243, 242, 238, 0.32);
-  --shadow-soft: none;
+  --shadow-soft: 0 1px 2px rgba(0, 0, 0, 0.5), 0 16px 34px -20px rgba(0, 0, 0, 0.8);
+  --shadow-lift: 0 2px 6px rgba(0, 0, 0, 0.55), 0 26px 48px -24px rgba(0, 0, 0, 0.9);
   color-scheme: dark;
 }
 

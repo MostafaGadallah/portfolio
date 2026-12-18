@@ -1,12 +1,10 @@
 import { zodResolver } from '@hookform/resolvers/zod'
 import {
   ArrowRight,
-  BriefcaseBusiness,
   Building2,
   CheckCircle2,
   ChevronRight,
   ExternalLink,
-  Globe,
   HeartHandshake,
   Mail,
   MapPin,
@@ -22,7 +20,27 @@ import { useForm } from 'react-hook-form'
 import { BrowserRouter, Link, Route, Routes, useLocation, useParams } from 'react-router-dom'
 import { z } from 'zod'
 import { useRevealMotion } from './motion'
+import HeroScene from './HeroScene'
 import './App.css'
+
+// Official brand marks, drawn from their published logo paths so the icons read as
+// GitHub and LinkedIn at a glance instead of a generic globe.
+function GitHubMark({ size = 18 }: { size?: number }) {
+  return (
+    <svg width={size} height={size} viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false">
+      <path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12" />
+    </svg>
+  )
+}
+
+function LinkedInMark({ size = 18 }: { size?: number }) {
+  return (
+    <svg width={size} height={size} viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false">
+      <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 1 1 0-4.125 2.062 2.062 0 0 1 0 4.125zM7.119 20.452H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.225 0z" />
+    </svg>
+  )
+}
+
 
 type ThemeMode = 'light' | 'dark'
 
@@ -33,6 +51,7 @@ type Project = {
   summary: string
   description: string
   image: string
+  mark?: string
   category: string[]
   tech: string[]
   keyFeatures: string[]
@@ -264,7 +283,8 @@ const projects: Project[] = [
     tag: 'Backend reliability and monitoring',
     summary: 'API monitoring dashboard with server testing, database integration, Dockerized PostgreSQL, and operational visibility.',
     description: 'A monitoring project focused on API health, backend reliability, and dashboard-based service visibility.',
-    image: '',
+    mark: '/images/marks/api-monitoring.svg',
+    image: '/images/projects/api-monitoring.jpg',
     category: ['Backend', 'API', 'Full Stack'],
     tech: ['React', 'Express.js', 'PostgreSQL', 'Prisma', 'Docker'],
     keyFeatures: ['Monitoring dashboard', 'Server tests', 'Database integration', 'Dockerized PostgreSQL', 'Health monitoring'],
@@ -283,7 +303,8 @@ const projects: Project[] = [
     tag: 'Student campus platform',
     summary: 'Student-focused application designed to bring useful campus information and student workflows together.',
     description: 'A campus companion project focused on organizing student-facing information and campus-related activities.',
-    image: '',
+    mark: '/images/marks/campus-companion.svg',
+    image: '/images/projects/campus-companion.jpg',
     category: ['Full Stack', 'Student Platform'],
     tech: ['React', 'Node.js', 'Express.js', 'REST API'],
     keyFeatures: ['Campus information', 'Student-focused workflows'],
@@ -302,6 +323,7 @@ const projects: Project[] = [
     tag: 'Logistics and delivery tracking',
     summary: 'Delivery tracking system with customer, driver, and admin roles, JWT authentication, role-based access control, and delivery workflows.',
     description: 'A logistics application focused on delivery lifecycle management, shipment tracking, and multi-role backend operations.',
+    mark: '/images/marks/delivery-tracking-app.svg',
     image: '',
     category: ['Backend', 'Mobile', 'Real-Time'],
     tech: ['Node.js', 'Express.js', 'Prisma', 'PostgreSQL', 'JWT', 'Zod', 'Socket.IO', 'React Native', 'Expo'],
@@ -454,6 +476,7 @@ const projects: Project[] = [
     tag: 'Real-time messaging',
     summary: 'Chat application project focused on real-time communication and messaging workflows.',
     description: 'A communication application concept focused on exchanging messages with real-time updates.',
+    mark: '/images/marks/realtime-chat.svg',
     image: '',
     category: ['Real-Time', 'Backend', 'Full Stack'],
     tech: ['Node.js', 'Express.js', 'Socket.IO'],
@@ -492,7 +515,8 @@ const projects: Project[] = [
     tag: 'Link management API',
     summary: 'Backend API project for creating and managing shortened URLs.',
     description: 'A backend-focused application exploring URL generation, link management, and HTTP redirect workflows.',
-    image: '',
+    mark: '/images/marks/url-shortener-api.svg',
+    image: '/images/projects/url-shortener-api.jpg',
     category: ['Backend', 'API'],
     tech: ['Node.js', 'Express.js', 'REST API'],
     keyFeatures: ['URL shortening', 'Short-link management', 'Redirect workflows'],
@@ -644,6 +668,13 @@ function ProjectCard({ project }: { project: Project }) {
         </div>
       ) : null}
       <div className="project-content">
+        {project.mark ? (
+          <span
+            className="project-mark"
+            aria-hidden="true"
+            style={{ WebkitMaskImage: `url(${project.mark})`, maskImage: `url(${project.mark})` }}
+          />
+        ) : null}
         <span className="project-tag">{project.tag}</span>
         <h3>{project.name}</h3>
         <p>{project.summary}</p>
@@ -762,7 +793,7 @@ function Navbar() {
     <header className={`site-header${scrolled ? ' is-scrolled' : ''}`}>
       <nav className="nav container" aria-label="Main navigation">
         <Link to="/" className="brand" aria-label="Mostafa Mahmoud home">
-          <span className="brand-mark">MM</span>
+          <img className="brand-mark" src="/images/brand/mostafa-mark.svg" alt="" width={34} height={34} />
           <span className="brand-text">Mostafa Mahmoud</span>
         </Link>
 
@@ -844,7 +875,7 @@ function ContactForm() {
 
         <label>
           <span>Message</span>
-          <textarea {...register('message')} placeholder="Tell me about your project, internship, or opportunity..." aria-invalid={Boolean(errors.message)} />
+          <textarea {...register('message')} placeholder="Tell me about your project, role, or opportunity..." aria-invalid={Boolean(errors.message)} />
           {errors.message && <small>{errors.message.message}</small>}
         </label>
 
@@ -861,12 +892,21 @@ function HomePage() {
   const [filter, setFilter] = useState('All')
   const gridRef = useRef<HTMLDivElement>(null)
   const previousPositions = useRef(new Map<string, DOMRect>())
-  const projectFilters = ['All', 'Backend', 'Full Stack', 'Mobile', 'AI', 'APIs', 'Real-Time', 'Laravel', 'Node.js', 'React']
+  // A chip only earns its place when something sits behind it: the curated order,
+  // minus any filter that no project actually matches.
+  const projectFilters = ['All', 'Backend', 'Full Stack', 'Mobile', 'AI', 'API', 'Real-Time', 'Node.js', 'React'].filter(
+    (filterName) =>
+      filterName === 'All' ||
+      projects.some((project) => project.category.includes(filterName) || project.tech.includes(filterName)),
+  )
 
-  const filteredProjects =
+  const matchedProjects =
     filter === 'All'
       ? projects
       : projects.filter((project) => project.category.includes(filter) || project.tech.includes(filter))
+
+  // Never render an empty grid: if a filter somehow matches nothing, show everything.
+  const filteredProjects = matchedProjects.length > 0 ? matchedProjects : projects
 
   const changeFilter = (nextFilter: string) => {
     const grid = gridRef.current
@@ -928,6 +968,7 @@ function HomePage() {
 
       <main>
         <section className="hero-section container" id="home">
+          <HeroScene />
           <div className="hero-copy">
             <span className="eyebrow">Computer Science Student | Backend Developer | Full Stack Developer</span>
             <h1>Mostafa Mahmoud</h1>
@@ -948,10 +989,10 @@ function HomePage() {
 
             <div className="social-row" aria-label="Social links">
               <a href="https://github.com/MostafaGadallah" target="_blank" rel="noreferrer" aria-label="GitHub profile">
-                <Globe size={18} />
+                <GitHubMark size={18} />
               </a>
               <a href="https://www.linkedin.com/in/mostafa-gadallah/" target="_blank" rel="noreferrer" aria-label="LinkedIn profile">
-                <Globe size={18} />
+                <LinkedInMark size={18} />
               </a>
               <a href="mailto:m.mahmoud10907@gmail.com" aria-label="Email Mostafa Mahmoud">
                 <Mail size={18} />
@@ -968,18 +1009,20 @@ function HomePage() {
           </div>
 
           <div className="profile-panel" aria-label="Profile card">
-            <div className="profile-avatar">
-              <img src="/images/profile/profile.jpg" alt="Mostafa Mahmoud placeholder profile illustration" />
-            </div>
+            <figure className="profile-portrait">
+              <img src="/images/profile/profile.jpg" alt="Mostafa Mahmoud" />
+              <figcaption className="profile-portrait-tag">
+                <span className="dot" aria-hidden="true" /> Open to internships and junior roles
+              </figcaption>
+            </figure>
             <div className="profile-meta">
-              <span className="availability">Available for internship opportunities</span>
               <h3>Backend-focused software engineer in training</h3>
               <ul>
                 <li>
                   <MapPin size={16} /> Cairo / Giza, Egypt
                 </li>
                 <li>
-                  <Globe size={16} /> github.com/MostafaGadallah
+                  <GitHubMark size={16} /> github.com/MostafaGadallah
                 </li>
                 <li>
                   <Mail size={16} /> m.mahmoud10907@gmail.com
@@ -1287,7 +1330,7 @@ function HomePage() {
           <SectionHeader
             eyebrow="Contact"
             title="Let’s build something useful"
-            description="Whether it’s an internship opportunity, a backend role, a full-stack project, or a technical conversation, Mostafa is open to discussing opportunities."
+            description="Whether it’s an internship, a junior backend or full-stack role, a project, or a technical conversation, Mostafa is open to talking about it."
           />
 
           <div className="contact-layout">
@@ -1307,14 +1350,14 @@ function HomePage() {
                 </div>
               </div>
               <div className="contact-item">
-                <Globe size={18} />
+                <GitHubMark size={18} />
                 <div>
                   <span>GitHub</span>
                   <a href="https://github.com/MostafaGadallah" target="_blank" rel="noreferrer">github.com/MostafaGadallah</a>
                 </div>
               </div>
               <div className="contact-item">
-                <BriefcaseBusiness size={18} />
+                <LinkedInMark size={18} />
                 <div>
                   <span>LinkedIn</span>
                   <a href="https://www.linkedin.com/in/mostafa-gadallah/" target="_blank" rel="noreferrer">linkedin.com/in/mostafa-gadallah</a>

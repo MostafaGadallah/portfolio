@@ -2197,11 +2197,12 @@ main,
 /* QA round 1 */
 .featured-project[data-slug='delivery-tracking-app'] { grid-template-columns: minmax(0, 0.72fr) minmax(0, 1.28fr); }
 .featured-project[data-slug='delivery-tracking-app'] .featured-media img {
-  aspect-ratio: 4 / 3;
+  aspect-ratio: auto;
   width: 100%;
   height: auto;
   object-fit: contain;
   object-position: center;
+  background: #eef1f6;
 }
 @media (max-width: 900px) {
   .hero-side { display: flex; flex-direction: column; }

@@ -324,7 +324,7 @@ const projects: Project[] = [
     summary: 'Delivery tracking system with customer, driver, and admin roles, JWT authentication, role-based access control, and delivery workflows.',
     description: 'A logistics application focused on delivery lifecycle management, shipment tracking, and multi-role backend operations.',
     mark: '/images/marks/delivery-tracking-app.svg',
-    image: '',
+    image: '/images/projects/delivery-tracking-app.jpg',
     category: ['Backend', 'Mobile', 'Real-Time'],
     tech: ['Node.js', 'Express.js', 'Prisma', 'PostgreSQL', 'JWT', 'Zod', 'Socket.IO', 'React Native', 'Expo'],
     keyFeatures: ['Customer role', 'Driver role', 'Admin role', 'JWT authentication', 'RBAC', 'Tracking numbers', 'Delivery lifecycle'],

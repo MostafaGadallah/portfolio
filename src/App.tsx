@@ -11,17 +11,18 @@ import {
   Menu,
   Moon,
   Phone,
-  Sparkles,
   Sun,
   X,
 } from 'lucide-react'
-import { useEffect, useLayoutEffect, useRef, useState } from 'react'
+import { Suspense, lazy, useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { useForm } from 'react-hook-form'
 import { BrowserRouter, Link, Route, Routes, useLocation, useParams } from 'react-router-dom'
 import { z } from 'zod'
 import { useRevealMotion } from './motion'
 import HeroScene from './HeroScene'
 import ScrollOrbs from './ScrollOrbs'
+import Terminal from './playground/Terminal'
+const Playground = lazy(() => import('./playground/Playground'))
 import './App.css'
 
 // Official brand marks, drawn from their published logo paths so the icons read as
@@ -53,6 +54,8 @@ type Project = {
   description: string
   image: string
   mark?: string
+  featured?: boolean
+  evidence?: string
   category: string[]
   tech: string[]
   keyFeatures: string[]
@@ -68,101 +71,14 @@ type Project = {
 
 const navItems = [
   { label: 'Home', href: '#home' },
-  { label: 'About', href: '#about' },
-  { label: 'Skills', href: '#skills' },
+  { label: 'Projects', href: '#projects' },
+  { label: 'Proof', href: '#proof' },
   { label: 'Experience', href: '#experience' },
   { label: 'Education', href: '#education' },
-  { label: 'Projects', href: '#projects' },
-  { label: 'Certifications', href: '#certifications' },
-  { label: 'Volunteering', href: '#volunteering' },
   { label: 'Contact', href: '#contact' },
 ]
 
-const skillGroups = [
-  {
-    title: 'Backend Development',
-    skills: [
-      'Laravel',
-      'PHP',
-      'Node.js',
-      'Express.js',
-      'REST APIs',
-      'API Design',
-      'Authentication',
-      'Authorization',
-      'JWT',
-      'RBAC',
-      'Socket.IO',
-      'MVC',
-      'Backend Architecture',
-      'Business Logic',
-      'Validation',
-      'Error Handling',
-    ],
-  },
-  {
-    title: 'Frontend Development',
-    skills: [
-      'React',
-      'React Native',
-      'Vite',
-      'HTML',
-      'CSS',
-      'Tailwind CSS',
-      'JavaScript',
-      'TypeScript',
-      'Responsive Design',
-    ],
-  },
-  {
-    title: 'Programming Languages',
-    skills: ['PHP', 'JavaScript', 'TypeScript', 'Python', 'SQL'],
-  },
-  {
-    title: 'Databases',
-    skills: ['MySQL', 'PostgreSQL', 'Prisma ORM', 'Database Design'],
-  },
-  {
-    title: 'Development Tools',
-    skills: ['Git', 'GitHub', 'Postman', 'Docker', 'npm', 'Vite', 'VS Code'],
-  },
-  {
-    title: 'Data & Analytics',
-    skills: ['Power BI', 'DAX', 'SQL', 'Data Cleaning', 'Data Analysis', 'Dashboard Development'],
-  },
-  {
-    title: 'AI',
-    skills: ['Generative AI', 'AI API Integration', 'Gemini API', 'AI-powered Applications', 'AI Agents', 'Machine Learning fundamentals'],
-  },
-  {
-    title: 'Engineering Practices',
-    skills: [
-      'RESTful API Design',
-      'Authentication',
-      'Authorization',
-      'Role-Based Access Control',
-      'Input Validation',
-      'Error Handling',
-      'Testing',
-      'Environment Variables',
-      'API Testing',
-      'Production-oriented Architecture',
-      'Deployment Preparation',
-    ],
-  },
-]
 
-const softSkills = [
-  'Problem Solving',
-  'Communication',
-  'Teamwork',
-  'Leadership',
-  'Technical Support',
-  'Collaboration',
-  'Learning Agility',
-  'Organization',
-  'Responsibility',
-]
 
 const experience = [
   {
@@ -261,6 +177,8 @@ const projects: Project[] = [
   },
   {
     slug: 'api-gateway-platform',
+    featured: true,
+    evidence: '22 routes · 5 test files',
     name: 'Developer API Gateway',
     tag: 'Backend API gateway',
     summary: 'Developer-focused API gateway project intended to organize API access and backend request handling.',
@@ -320,6 +238,8 @@ const projects: Project[] = [
   },
   {
     slug: 'delivery-tracking-app',
+    featured: true,
+    evidence: '24 routes · 9 test files',
     name: 'Delivery Tracking App',
     tag: 'Logistics and delivery tracking',
     summary: 'Delivery tracking system with customer, driver, and admin roles, JWT authentication, role-based access control, and delivery workflows.',
@@ -493,6 +413,8 @@ const projects: Project[] = [
   },
   {
     slug: 'social-media',
+    featured: true,
+    evidence: '26 routes · 10 test files',
     name: 'Social Media API',
     tag: 'Social networking backend',
     summary: 'Social media backend project focused on API-driven interactions and social application workflows.',
@@ -579,28 +501,7 @@ const volunteerActivities: { org: string; role: string; description: string; per
   },
 ]
 
-const achievements = [
-  'NTI Python training score: 94.5%',
-  'CIB Banking Ecosystem score: 10/10',
-  'Helwan University GPA: 3.42/4.00',
-  'Multiple technical training programs completed',
-  'Production-oriented portfolio development',
-  'Backend AI Engineering Internship',
-  'Full-stack application development',
-  'Real-time application development',
-  'API and backend engineering projects',
-]
 
-const services = [
-  'Backend Development',
-  'REST API Development',
-  'Full Stack Development',
-  'Laravel / PHP Development',
-  'Node.js / Express Development',
-  'Database Development',
-  'AI Integration',
-  'Real-Time Applications',
-]
 
 const contactSchema = z.object({
   name: z.string().min(2, 'Please enter your name.'),
@@ -657,12 +558,50 @@ function SectionHeader({ eyebrow, title, description }: { eyebrow: string; title
   )
 }
 
-function ProjectCard({ project }: { project: Project }) {
+function FeaturedProject({ project, index }: { project: Project; index: number }) {
+  return (
+    <article className={`featured-project${index % 2 === 1 ? ' is-flipped' : ''}`} data-slug={project.slug}>
+      <div className="featured-media">
+        <img src={project.image} alt={`${project.name} interface`} loading="lazy" />
+      </div>
+      <div className="featured-body">
+        <span className="featured-index">{String(index + 1).padStart(2, '0')}</span>
+        <span className="project-tag">{project.tag}</span>
+        <h3>{project.name}</h3>
+        <p className="featured-summary">{project.summary}</p>
+        {project.evidence ? <p className="featured-evidence">{project.evidence}</p> : null}
+        <div className="project-tech-list">
+          {project.tech.slice(0, 4).map((tech) => (
+            <span key={tech}>{tech}</span>
+          ))}
+        </div>
+        <div className="card-actions">
+          {project.github ? (
+            <a href={project.github} target="_blank" rel="noreferrer" className="btn btn-secondary">
+              GitHub <ExternalLink size={15} />
+            </a>
+          ) : null}
+          {project.demo ? (
+            <a href={project.demo} target="_blank" rel="noreferrer" className="btn btn-primary">
+              Live Demo <ArrowRight size={15} />
+            </a>
+          ) : (
+            <Link to={`/projects/${project.slug}`} className="btn btn-primary">
+              Case Study <ChevronRight size={15} />
+            </Link>
+          )}
+        </div>
+      </div>
+    </article>
+  )
+}
+
+function ProjectCard({ project, large = false }: { project: Project; large?: boolean }) {
   const hasGithub = Boolean(project.github)
   const hasDemo = Boolean(project.demo)
 
   return (
-    <article className="project-card" data-slug={project.slug}>
+    <article className={large ? "project-card is-large" : "project-card"} data-slug={project.slug}>
       {project.image ? (
         <div className="project-image-wrap">
           <img src={project.image} alt={`${project.name} interface`} className="project-image" loading="lazy" />
@@ -901,13 +840,16 @@ function HomePage() {
       projects.some((project) => project.category.includes(filterName) || project.tech.includes(filterName)),
   )
 
+  const featuredProjects = projects.filter((project) => project.featured)
+  const otherProjects = projects.filter((project) => !project.featured)
+
   const matchedProjects =
     filter === 'All'
-      ? projects
-      : projects.filter((project) => project.category.includes(filter) || project.tech.includes(filter))
+      ? otherProjects
+      : otherProjects.filter((project) => project.category.includes(filter) || project.tech.includes(filter))
 
   // Never render an empty grid: if a filter somehow matches nothing, show everything.
-  const filteredProjects = matchedProjects.length > 0 ? matchedProjects : projects
+  const filteredProjects = matchedProjects.length > 0 ? matchedProjects : otherProjects
 
   const changeFilter = (nextFilter: string) => {
     const grid = gridRef.current
@@ -1010,26 +952,16 @@ function HomePage() {
             </div>
           </div>
 
-          <div className="profile-panel" aria-label="Profile card">
-            <figure className="profile-portrait">
-              <img src="/images/profile/profile.jpg" alt="Mostafa Mahmoud" />
-              <figcaption className="profile-portrait-tag">
-                <span className="dot" aria-hidden="true" /> Open to internships and junior roles
-              </figcaption>
-            </figure>
-            <div className="profile-meta">
-              <h3>Backend-focused software engineer in training</h3>
-              <ul>
-                <li>
-                  <MapPin size={16} /> Cairo / Giza, Egypt
-                </li>
-                <li>
-                  <GitHubMark size={16} /> github.com/MostafaGadallah
-                </li>
-                <li>
-                  <Mail size={16} /> m.mahmoud10907@gmail.com
-                </li>
-              </ul>
+          <div className="hero-side">
+            <Terminal />
+            <div className="hero-person">
+              <img className="hero-person-photo" src="/images/profile/profile.jpg" alt="Mostafa Mahmoud" />
+              <div className="hero-person-text">
+                <span className="availability">
+                  <span className="dot" aria-hidden="true" /> Open to internships and junior roles
+                </span>
+                <p className="profile-role">Backend-focused software engineer in training · Cairo / Giza, Egypt</p>
+              </div>
             </div>
           </div>
         </section>
@@ -1118,39 +1050,84 @@ function HomePage() {
           </div>
         </section>
 
-        <section id="skills" className="section container">
+        <section id="skills" className="section container skills-line">
+          <div className="skills-line-inner">
+            <span className="skills-label">Toolkit</span>
+            <p>
+              Node.js, Express, TypeScript, PostgreSQL, Prisma, Redis, Docker, React, React Native, Socket.IO,
+              JWT, Zod, Python, SQL, Power BI
+            </p>
+          </div>
+        </section>
+        <section id="projects" className="section container">
           <SectionHeader
-            eyebrow="Skills"
-            title="Technical strengths across backend, full-stack, data, and AI"
-            description="The focus stays on software engineering and backend development, with additional experience in data analysis, Python, Power BI, and AI-powered application design."
+            eyebrow="Selected work"
+            title="Three systems, built end to end"
+            description="Chosen on evidence: each one runs, has real HTTP routes and a test suite. The counts under each card come from its repository."
           />
 
-          <div className="skills-grid">
-            {skillGroups.map((group) => (
-              <div key={group.title} className="skill-card">
-                <h3>{group.title}</h3>
-                <div className="badge-wrap">
-                  {group.skills.map((skill) => (
-                    <span key={skill} className="skill-badge">
-                      {skill}
-                    </span>
-                  ))}
-                </div>
-              </div>
+          <div className="featured-stack">
+            {featuredProjects.map((project, index) => (
+              <FeaturedProject key={project.slug} project={project} index={index} />
             ))}
           </div>
 
-          <div className="soft-skills-block">
-            <h3>Soft Skills</h3>
-            <div className="badge-wrap">
-              {softSkills.map((skill) => (
-                <span key={skill} className="skill-badge alt-badge">
-                  {skill}
-                </span>
-              ))}
-            </div>
+          <h3 className="more-title">More projects</h3>
+
+          <div className="filter-row" aria-label="Project filters">
+            {projectFilters.map((filterName) => (
+              <button
+                key={filterName}
+                type="button"
+                className={filter === filterName ? 'filter-chip active' : 'filter-chip'}
+                onClick={() => changeFilter(filterName)}
+              >
+                {filterName}
+              </button>
+            ))}
+          </div>
+
+          <div className="project-grid" ref={gridRef}>
+            {filteredProjects.map((project) => (
+              <ProjectCard key={project.slug} project={project} />
+            ))}
           </div>
         </section>
+
+        <section id="proof" className="section container proof">
+          <div className="section-header">
+            <span className="eyebrow">Proof</span>
+            <h2>Numbers that trace back to a repository or a running service</h2>
+            <p>Counted from the project sources and measured on the services themselves, not estimated for the page.</p>
+          </div>
+          <div className="proof-grid">
+            <div className="proof-card">
+              <span className="proof-number">72</span>
+              <span className="proof-label">HTTP routes</span>
+              <p>Counted in the route files of the three services above.</p>
+            </div>
+            <div className="proof-card">
+              <span className="proof-number">24</span>
+              <span className="proof-label">test files</span>
+              <p>Vitest and Jest suites in those same three repositories.</p>
+            </div>
+            <div className="proof-card">
+              <span className="proof-number">16<span className="proof-unit">ms</span></span>
+              <span className="proof-label">fastest check</span>
+              <p>JSONPlaceholder, polled by the monitoring service.</p>
+            </div>
+            <div className="proof-card">
+              <span className="proof-number">100<span className="proof-unit">%</span></span>
+              <span className="proof-label">uptime, 185 checks</span>
+              <p>The monitor polling three public APIs every 10 seconds.</p>
+            </div>
+          </div>
+          <p className="proof-note">Counted on 18 December 2026. The same session recorded 192 ms for the GitHub REST API and 190 ms for httpbin.</p>
+        </section>
+
+        <Suspense fallback={<div className="playground-placeholder" aria-hidden="true" />}>
+          <Playground />
+        </Suspense>
 
         <section id="experience" className="section container">
           <SectionHeader
@@ -1221,50 +1198,6 @@ function HomePage() {
           </div>
         </section>
 
-        <section id="projects" className="section container">
-          <SectionHeader
-            eyebrow="Projects"
-            title="Strong portfolio projects built around backend logic and product thinking"
-            description="Each project focuses on production-minded architecture, database design, authentication, validation, real-time behavior, or AI application workflows."
-          />
-
-          <div className="filter-row" aria-label="Project filters">
-            {projectFilters.map((filterName) => (
-              <button
-                key={filterName}
-                type="button"
-                className={filter === filterName ? 'filter-chip active' : 'filter-chip'}
-                onClick={() => changeFilter(filterName)}
-              >
-                {filterName}
-              </button>
-            ))}
-          </div>
-
-          <div className="project-grid" ref={gridRef}>
-            {filteredProjects.map((project) => (
-              <ProjectCard key={project.slug} project={project} />
-            ))}
-          </div>
-        </section>
-
-        <section className="section container">
-          <SectionHeader
-            eyebrow="Services"
-            title="Backend and full-stack services aligned with real product work"
-            description="Mostafa focuses on practical software engineering work across backend systems, API design, databases, and AI-enabled product experiences."
-          />
-
-          <div className="service-grid">
-            {services.map((service) => (
-              <article key={service} className="service-card">
-                <CheckCircle2 size={18} />
-                <span>{service}</span>
-              </article>
-            ))}
-          </div>
-        </section>
-
         <section id="certifications" className="section container">
           <SectionHeader
             eyebrow="Certifications & Training"
@@ -1307,23 +1240,6 @@ function HomePage() {
                 <p className="vol-role">{item.role}</p>
                 <p>{item.description}</p>
               </article>
-            ))}
-          </div>
-        </section>
-
-        <section className="section container">
-          <SectionHeader
-            eyebrow="Achievements"
-            title="Verified milestones and technical momentum"
-            description="These accomplishments reflect consistent learning, strong performance, and practical software engineering progress."
-          />
-
-          <div className="achievement-grid">
-            {achievements.map((item) => (
-              <div key={item} className="achievement-item">
-                <Sparkles size={16} />
-                <span>{item}</span>
-              </div>
             ))}
           </div>
         </section>
@@ -1418,6 +1334,15 @@ function ProjectDetailsPage() {
   useEffect(() => {
     window.scrollTo({ top: 0, behavior: 'smooth' })
   }, [])
+
+  useEffect(() => {
+    if (!project) return
+    const previous = document.title
+    document.title = `${project.name} — Mostafa Mahmoud`
+    return () => {
+      document.title = previous
+    }
+  }, [project])
 
   if (!project) {
     return (

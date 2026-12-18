@@ -177,9 +177,10 @@ const experience = [
   },
   {
     company: 'DEPI - Digital Egypt Pioneers Initiative (MCIT)',
-    role: 'Junior Data Analyst Trainee',
+    role: 'Team Leader — Junior Data Analyst Trainee',
     period: '6 months',
     details: [
+      'Team Leader for a group of 25 trainees, which was split into sub-teams.',
       'Training in data analysis, SQL, Power BI, DAX, and dashboard development.',
       'Focused on analytical thinking and data cleaning workflows.',
       'Presented as a training experience rather than a primary career identity.',

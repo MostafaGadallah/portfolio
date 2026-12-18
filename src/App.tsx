@@ -20,6 +20,7 @@ import { useForm } from 'react-hook-form'
 import { BrowserRouter, Link, Route, Routes, useLocation, useParams } from 'react-router-dom'
 import { z } from 'zod'
 import { useRevealMotion } from './motion'
+import HeroScene from './HeroScene'
 import './App.css'
 
 // Official brand marks, drawn from their published logo paths so the icons read as
@@ -779,7 +780,7 @@ function Navbar() {
     <header className={`site-header${scrolled ? ' is-scrolled' : ''}`}>
       <nav className="nav container" aria-label="Main navigation">
         <Link to="/" className="brand" aria-label="Mostafa Mahmoud home">
-          <span className="brand-mark">MM</span>
+          <img className="brand-mark" src="/images/brand/mostafa-mark.svg" alt="" width={34} height={34} />
           <span className="brand-text">Mostafa Mahmoud</span>
         </Link>
 
@@ -861,7 +862,7 @@ function ContactForm() {
 
         <label>
           <span>Message</span>
-          <textarea {...register('message')} placeholder="Tell me about your project, internship, or opportunity..." aria-invalid={Boolean(errors.message)} />
+          <textarea {...register('message')} placeholder="Tell me about your project, role, or opportunity..." aria-invalid={Boolean(errors.message)} />
           {errors.message && <small>{errors.message.message}</small>}
         </label>
 
@@ -878,12 +879,21 @@ function HomePage() {
   const [filter, setFilter] = useState('All')
   const gridRef = useRef<HTMLDivElement>(null)
   const previousPositions = useRef(new Map<string, DOMRect>())
-  const projectFilters = ['All', 'Backend', 'Full Stack', 'Mobile', 'AI', 'APIs', 'Real-Time', 'Laravel', 'Node.js', 'React']
+  // A chip only earns its place when something sits behind it: the curated order,
+  // minus any filter that no project actually matches.
+  const projectFilters = ['All', 'Backend', 'Full Stack', 'Mobile', 'AI', 'API', 'Real-Time', 'Node.js', 'React'].filter(
+    (filterName) =>
+      filterName === 'All' ||
+      projects.some((project) => project.category.includes(filterName) || project.tech.includes(filterName)),
+  )
 
-  const filteredProjects =
+  const matchedProjects =
     filter === 'All'
       ? projects
       : projects.filter((project) => project.category.includes(filter) || project.tech.includes(filter))
+
+  // Never render an empty grid: if a filter somehow matches nothing, show everything.
+  const filteredProjects = matchedProjects.length > 0 ? matchedProjects : projects
 
   const changeFilter = (nextFilter: string) => {
     const grid = gridRef.current
@@ -945,6 +955,7 @@ function HomePage() {
 
       <main>
         <section className="hero-section container" id="home">
+          <HeroScene />
           <div className="hero-copy">
             <span className="eyebrow">Computer Science Student | Backend Developer | Full Stack Developer</span>
             <h1>Mostafa Mahmoud</h1>
@@ -985,11 +996,13 @@ function HomePage() {
           </div>
 
           <div className="profile-panel" aria-label="Profile card">
-            <div className="profile-avatar">
-              <img src="/images/profile/profile.jpg" alt="Mostafa Mahmoud placeholder profile illustration" />
-            </div>
+            <figure className="profile-portrait">
+              <img src="/images/profile/profile.jpg" alt="Mostafa Mahmoud" />
+              <figcaption className="profile-portrait-tag">
+                <span className="dot" aria-hidden="true" /> Open to internships and junior roles
+              </figcaption>
+            </figure>
             <div className="profile-meta">
-              <span className="availability">Available for internship opportunities</span>
               <h3>Backend-focused software engineer in training</h3>
               <ul>
                 <li>
@@ -1304,7 +1317,7 @@ function HomePage() {
           <SectionHeader
             eyebrow="Contact"
             title="Let’s build something useful"
-            description="Whether it’s an internship opportunity, a backend role, a full-stack project, or a technical conversation, Mostafa is open to discussing opportunities."
+            description="Whether it’s an internship, a junior backend or full-stack role, a project, or a technical conversation, Mostafa is open to talking about it."
           />
 
           <div className="contact-layout">

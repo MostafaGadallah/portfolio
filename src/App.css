@@ -48,15 +48,18 @@
 }
 
 .brand-mark {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 32px;
-  height: 32px;
+  display: block;
+  width: 34px;
+  height: 34px;
+  border-radius: 9px;
   border: 1px solid var(--border-strong);
-  font-family: var(--mono);
-  font-size: 0.72rem;
-  letter-spacing: 0.06em;
+  background: var(--surface-alt);
+  transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.2s ease;
+}
+
+.brand:hover .brand-mark {
+  transform: translateY(-1px) rotate(-3deg);
+  border-color: var(--accent);
 }
 
 .nav-toggle {
@@ -270,9 +273,73 @@
 }
 
 .profile-panel {
+  position: relative;
   border: 1px solid var(--border);
+  border-radius: var(--radius-card);
   background: var(--surface);
-  padding: 26px;
+  padding: 14px 14px 24px;
+  box-shadow: var(--shadow-soft);
+}
+
+.profile-portrait {
+  position: relative;
+  margin: 0 0 20px;
+  border-radius: 10px;
+  overflow: hidden;
+  aspect-ratio: 4 / 3;
+  background: var(--surface-alt);
+}
+
+.profile-portrait img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 22%;
+  display: block;
+  transform: scale(1.02);
+  transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.profile-panel:hover .profile-portrait img {
+  transform: scale(1.06);
+}
+
+.profile-portrait::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(10, 11, 14, 0) 46%, rgba(10, 11, 14, 0.58) 100%);
+  pointer-events: none;
+}
+
+.profile-portrait-tag {
+  position: absolute;
+  left: 12px;
+  bottom: 12px;
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 5px 10px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.92);
+  color: #14181f;
+  font-family: var(--mono);
+  font-size: 0.62rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.profile-portrait-tag .dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #1f9d55;
+  box-shadow: 0 0 0 3px rgba(31, 157, 85, 0.18);
+}
+
+.profile-meta {
+  padding: 0 8px;
 }
 
 .profile-avatar {
@@ -648,14 +715,18 @@
 .project-card {
   display: flex;
   flex-direction: column;
+  overflow: hidden;
   border: 1px solid var(--border);
+  border-radius: var(--radius-card);
   background: var(--surface);
-  transition: border-color 0.18s ease, transform 0.18s ease;
+  box-shadow: var(--shadow-soft);
+  transition: border-color 0.18s ease, transform 0.18s ease, box-shadow 0.2s ease;
 }
 
 .project-card:hover {
   border-color: var(--border-strong);
-  transform: translateY(-2px);
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-lift);
 }
 
 .project-image-wrap {
@@ -787,20 +858,36 @@
 .cert-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 0 36px;
+  gap: 18px;
 }
 
 .cert-card {
   display: flex;
   gap: 14px;
-  padding: 24px 0;
-  border-top: 1px solid var(--border);
+  padding: 20px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-card);
+  background: var(--surface);
+  box-shadow: var(--shadow-soft);
+  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+}
+
+.cert-card:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-lift);
+  border-color: var(--border-strong);
 }
 
 .cert-mark {
-  color: var(--accent);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
   flex: none;
-  padding-top: 3px;
+  width: 30px;
+  height: 30px;
+  border-radius: 9px;
+  color: var(--accent);
+  background: color-mix(in srgb, var(--accent) 10%, transparent);
 }
 
 .cert-card h3 {
@@ -818,6 +905,19 @@
 .cert-card p {
   margin: 0;
   font-size: 0.88rem;
+  color: var(--text-soft);
+}
+
+.cert-card > div > span {
+  display: inline-block;
+  margin-top: 10px;
+  padding: 3px 8px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  font-family: var(--mono);
+  font-size: 0.6rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
   color: var(--text-soft);
 }
 
@@ -1608,5 +1708,40 @@ html.motion-ready .timeline-item.is-revealed .timeline-dot {
       background-color 0.26s ease,
       color 0.26s ease,
       border-color 0.26s ease !important;
+  }
+}
+
+/* ---------------------------------------------------- hero depth layer */
+
+.hero-section {
+  position: relative;
+}
+
+.hero-scene {
+  position: absolute;
+  inset: -60px -40px -40px auto;
+  width: min(760px, 62%);
+  z-index: 0;
+  pointer-events: none;
+  opacity: 0.85;
+  -webkit-mask-image: radial-gradient(120% 90% at 78% 34%, #000 38%, transparent 78%);
+  mask-image: radial-gradient(120% 90% at 78% 34%, #000 38%, transparent 78%);
+}
+
+.hero-scene canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.hero-copy,
+.hero-section > .profile-panel {
+  position: relative;
+  z-index: 1;
+}
+
+@media (max-width: 900px) {
+  .hero-scene {
+    display: none;
   }
 }

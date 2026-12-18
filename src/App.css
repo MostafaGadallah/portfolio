@@ -2065,7 +2065,7 @@ main,
 .featured-project.is-flipped .featured-media { order: 2; }
 .featured-media {
   display: flex;
-  align-items: stretch;
+  align-items: center;
   overflow: hidden;
   border-right: 1px solid var(--border);
   background: var(--surface-alt);
@@ -2076,8 +2076,9 @@ main,
   width: 100%;
   height: auto;
   aspect-ratio: 16 / 10;
-  object-fit: cover;
-  object-position: left top;
+  object-fit: contain;
+  object-position: center;
+  background: var(--surface);
 }
 .featured-body {
   display: flex;
@@ -2210,4 +2211,15 @@ main,
   .hero-actions { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 10px; }
   .hero-actions .btn { width: 100%; justify-content: center; }
   .hero-actions .btn-ghost { grid-column: 1 / -1; justify-content: flex-start; border-color: transparent; padding: 8px 2px; }
+}
+
+/* QA round 2 */
+.btn-label-short { display: none; }
+@media (max-width: 640px) {
+  .hero-section.container { row-gap: 18px; }
+  .tech-indicators { padding-top: 14px; padding-bottom: 0; }
+  .hero-copy { padding-bottom: 0; }
+  .hero-actions .btn { white-space: nowrap; font-size: 0.78rem; }
+  .btn-label-long { display: none; }
+  .btn-label-short { display: inline; }
 }

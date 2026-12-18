@@ -856,7 +856,9 @@ function HomePage() {
             </p>
             <div className="hero-actions">
               <a href="#projects" className="btn btn-primary">
-                View My Projects <ArrowRight size={16} />
+                <span className="btn-label-long">View My Projects</span>
+                <span className="btn-label-short">Projects</span>
+                <ArrowRight size={16} />
               </a>
               <a href="/Mostafa-Gadallah-Full-Stack-Resume.pdf" target="_blank" rel="noreferrer" className="btn btn-secondary">
                 Download CV

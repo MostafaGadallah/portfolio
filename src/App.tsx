@@ -17,10 +17,11 @@ import {
   Sun,
   X,
 } from 'lucide-react'
-import { useEffect, useState } from 'react'
+import { useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { useForm } from 'react-hook-form'
-import { BrowserRouter, Link, Route, Routes, useParams } from 'react-router-dom'
+import { BrowserRouter, Link, Route, Routes, useLocation, useParams } from 'react-router-dom'
 import { z } from 'zod'
+import { useRevealMotion } from './motion'
 import './App.css'
 
 type ThemeMode = 'light' | 'dark'
@@ -609,7 +610,12 @@ function ThemeToggle() {
       type="button"
       className="theme-toggle"
       aria-label={theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'}
-      onClick={() => setTheme((current) => (current === 'dark' ? 'light' : 'dark'))}
+      onClick={() => {
+        const root = document.documentElement
+        root.classList.add('theme-switching')
+        window.setTimeout(() => root.classList.remove('theme-switching'), 320)
+        setTheme((current) => (current === 'dark' ? 'light' : 'dark'))
+      }}
     >
       {theme === 'dark' ? <Sun size={16} /> : <Moon size={16} />}
     </button>
@@ -631,7 +637,7 @@ function ProjectCard({ project }: { project: Project }) {
   const hasDemo = Boolean(project.demo)
 
   return (
-    <article className="project-card">
+    <article className="project-card" data-slug={project.slug}>
       {project.image ? (
         <div className="project-image-wrap">
           <img src={project.image} alt={`${project.name} interface`} className="project-image" loading="lazy" />
@@ -679,9 +685,81 @@ function ProjectCard({ project }: { project: Project }) {
 
 function Navbar() {
   const [isOpen, setIsOpen] = useState(false)
+  const [scrolled, setScrolled] = useState(false)
+  const [activeHref, setActiveHref] = useState('#home')
+  const toggleRef = useRef<HTMLButtonElement>(null)
+  const panelRef = useRef<HTMLDivElement>(null)
+
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 8)
+    onScroll()
+    window.addEventListener('scroll', onScroll, { passive: true })
+    return () => window.removeEventListener('scroll', onScroll)
+  }, [])
+
+  useEffect(() => {
+    const sections = navItems
+      .map((item) => document.getElementById(item.href.slice(1)))
+      .filter((section): section is HTMLElement => section !== null)
+
+    if (sections.length === 0 || typeof IntersectionObserver === 'undefined') {
+      return
+    }
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        const current = entries
+          .filter((entry) => entry.isIntersecting)
+          .sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0]
+
+        if (current) {
+          setActiveHref(`#${current.target.id}`)
+        }
+      },
+      { rootMargin: '-40% 0px -55% 0px', threshold: 0 },
+    )
+
+    sections.forEach((section) => observer.observe(section))
+    return () => observer.disconnect()
+  }, [])
+
+  useEffect(() => {
+    if (!isOpen) {
+      return
+    }
+
+    panelRef.current?.querySelector<HTMLAnchorElement>('.nav-links a')?.focus({ preventScroll: true })
+
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key !== 'Escape') {
+        return
+      }
+      setIsOpen(false)
+      toggleRef.current?.focus({ preventScroll: true })
+    }
+
+    const onPointerDown = (event: PointerEvent) => {
+      const target = event.target as Node | null
+      if (!target) {
+        return
+      }
+      if (panelRef.current?.contains(target) || toggleRef.current?.contains(target)) {
+        return
+      }
+      setIsOpen(false)
+    }
+
+    document.addEventListener('keydown', onKeyDown)
+    document.addEventListener('pointerdown', onPointerDown)
+
+    return () => {
+      document.removeEventListener('keydown', onKeyDown)
+      document.removeEventListener('pointerdown', onPointerDown)
+    }
+  }, [isOpen])
 
   return (
-    <header className="site-header">
+    <header className={`site-header${scrolled ? ' is-scrolled' : ''}`}>
       <nav className="nav container" aria-label="Main navigation">
         <Link to="/" className="brand" aria-label="Mostafa Mahmoud home">
           <span className="brand-mark">MM</span>
@@ -692,16 +770,24 @@ function Navbar() {
           type="button"
           className="nav-toggle"
           aria-expanded={isOpen}
+          aria-controls="site-nav-panel"
           aria-label={isOpen ? 'Close menu' : 'Open menu'}
+          ref={toggleRef}
           onClick={() => setIsOpen((current) => !current)}
         >
           {isOpen ? <X size={20} /> : <Menu size={20} />}
         </button>
 
-        <div className={`nav-panel ${isOpen ? 'is-open' : ''}`}>
+        <div className={`nav-panel ${isOpen ? 'is-open' : ''}`} id="site-nav-panel" ref={panelRef}>
           <div className="nav-links">
             {navItems.map((item) => (
-              <a key={item.label} href={item.href} onClick={() => setIsOpen(false)}>
+              <a
+                key={item.label}
+                href={item.href}
+                onClick={() => setIsOpen(false)}
+                className={activeHref === item.href ? 'is-active' : undefined}
+                aria-current={activeHref === item.href ? 'true' : undefined}
+              >
                 {item.label}
               </a>
             ))}
@@ -773,12 +859,68 @@ function ContactForm() {
 
 function HomePage() {
   const [filter, setFilter] = useState('All')
+  const gridRef = useRef<HTMLDivElement>(null)
+  const previousPositions = useRef(new Map<string, DOMRect>())
   const projectFilters = ['All', 'Backend', 'Full Stack', 'Mobile', 'AI', 'APIs', 'Real-Time', 'Laravel', 'Node.js', 'React']
 
   const filteredProjects =
     filter === 'All'
       ? projects
       : projects.filter((project) => project.category.includes(filter) || project.tech.includes(filter))
+
+  const changeFilter = (nextFilter: string) => {
+    const grid = gridRef.current
+    const positions = new Map<string, DOMRect>()
+
+    if (grid) {
+      grid.querySelectorAll<HTMLElement>('.project-card').forEach((card) => {
+        const slug = card.dataset.slug
+        if (slug) {
+          positions.set(slug, card.getBoundingClientRect())
+        }
+      })
+    }
+
+    previousPositions.current = positions
+    setFilter(nextFilter)
+  }
+
+  // keep the cards that survive a filter change moving instead of teleporting
+  useLayoutEffect(() => {
+    const grid = gridRef.current
+    const previous = previousPositions.current
+    previousPositions.current = new Map()
+
+    if (!grid || previous.size === 0 || typeof grid.animate !== 'function') {
+      return
+    }
+
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      return
+    }
+
+    grid.querySelectorAll<HTMLElement>('.project-card').forEach((card) => {
+      const slug = card.dataset.slug
+      const before = slug ? previous.get(slug) : undefined
+
+      if (!before) {
+        return
+      }
+
+      const after = card.getBoundingClientRect()
+      const deltaX = before.left - after.left
+      const deltaY = before.top - after.top
+
+      if (deltaX === 0 && deltaY === 0) {
+        return
+      }
+
+      card.animate(
+        [{ transform: `translate(${deltaX}px, ${deltaY}px)` }, { transform: 'none' }],
+        { duration: 340, easing: 'cubic-bezier(0.22, 0.61, 0.36, 1)' },
+      )
+    })
+  }, [filter])
 
   return (
     <>
@@ -1047,14 +1189,14 @@ function HomePage() {
                 key={filterName}
                 type="button"
                 className={filter === filterName ? 'filter-chip active' : 'filter-chip'}
-                onClick={() => setFilter(filterName)}
+                onClick={() => changeFilter(filterName)}
               >
                 {filterName}
               </button>
             ))}
           </div>
 
-          <div className="project-grid">
+          <div className="project-grid" ref={gridRef}>
             {filteredProjects.map((project) => (
               <ProjectCard key={project.slug} project={project} />
             ))}
@@ -1348,9 +1490,30 @@ function ProjectDetailsPage() {
   )
 }
 
+function ScrollToTop() {
+  const { pathname, hash } = useLocation()
+
+  useEffect(() => {
+    if (hash) {
+      const target = document.getElementById(hash.slice(1))
+      if (target) {
+        window.requestAnimationFrame(() => target.scrollIntoView({ block: 'start' }))
+        return
+      }
+    }
+
+    window.scrollTo({ top: 0, left: 0 })
+  }, [pathname, hash])
+
+  return null
+}
+
 function App() {
+  useRevealMotion()
+
   return (
     <BrowserRouter>
+      <ScrollToTop />
       <Routes>
         <Route path="/" element={<HomePage />} />
         <Route path="/projects/:slug" element={<ProjectDetailsPage />} />

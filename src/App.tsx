@@ -477,7 +477,7 @@ const projects: Project[] = [
     summary: 'Chat application project focused on real-time communication and messaging workflows.',
     description: 'A communication application concept focused on exchanging messages with real-time updates.',
     mark: '/images/marks/realtime-chat.svg',
-    image: '',
+    image: '/images/projects/realtime-chat.jpg',
     category: ['Real-Time', 'Backend', 'Full Stack'],
     tech: ['Node.js', 'Express.js', 'Socket.IO'],
     keyFeatures: ['Messaging workflows', 'Real-time communication'],

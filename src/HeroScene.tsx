@@ -15,6 +15,12 @@ export default function HeroScene() {
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
     if (window.innerWidth < 900) return
 
+    // three.js is a 165 kB chunk: never fetch it on a slow or metered connection.
+    const connection = (navigator as Navigator & { connection?: { saveData?: boolean; effectiveType?: string } }).connection
+    if (connection && connection.saveData) return
+    const kind = connection && connection.effectiveType ? connection.effectiveType : ''
+    if (kind.indexOf('2g') >= 0 || kind.indexOf('3g') >= 0) return
+
     let disposed = false
     let cleanup = () => {}
 
@@ -148,7 +154,7 @@ export default function HeroScene() {
     if ('requestIdleCallback' in window) {
       idleHandle = window.requestIdleCallback(() => {
         void start()
-      }, { timeout: 1800 })
+      }, { timeout: 4000 })
     } else {
       timeoutHandle = globalThis.setTimeout(() => {
         void start()

@@ -21,6 +21,7 @@ import { BrowserRouter, Link, Route, Routes, useLocation, useParams } from 'reac
 import { z } from 'zod'
 import { useRevealMotion } from './motion'
 import HeroScene from './HeroScene'
+import ScrollOrbs from './ScrollOrbs'
 import './App.css'
 
 // Official brand marks, drawn from their published logo paths so the icons read as
@@ -324,7 +325,7 @@ const projects: Project[] = [
     summary: 'Delivery tracking system with customer, driver, and admin roles, JWT authentication, role-based access control, and delivery workflows.',
     description: 'A logistics application focused on delivery lifecycle management, shipment tracking, and multi-role backend operations.',
     mark: '/images/marks/delivery-tracking-app.svg',
-    image: '',
+    image: '/images/projects/delivery-tracking-app.jpg',
     category: ['Backend', 'Mobile', 'Real-Time'],
     tech: ['Node.js', 'Express.js', 'Prisma', 'PostgreSQL', 'JWT', 'Zod', 'Socket.IO', 'React Native', 'Expo'],
     keyFeatures: ['Customer role', 'Driver role', 'Admin role', 'JWT authentication', 'RBAC', 'Tracking numbers', 'Delivery lifecycle'],
@@ -477,7 +478,7 @@ const projects: Project[] = [
     summary: 'Chat application project focused on real-time communication and messaging workflows.',
     description: 'A communication application concept focused on exchanging messages with real-time updates.',
     mark: '/images/marks/realtime-chat.svg',
-    image: '',
+    image: '/images/projects/realtime-chat.jpg',
     category: ['Real-Time', 'Backend', 'Full Stack'],
     tech: ['Node.js', 'Express.js', 'Socket.IO'],
     keyFeatures: ['Messaging workflows', 'Real-time communication'],
@@ -964,6 +965,7 @@ function HomePage() {
 
   return (
     <>
+      <ScrollOrbs />
       <Navbar />
 
       <main>

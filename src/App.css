@@ -1877,10 +1877,6 @@ main,
   margin: 0;
   padding: 16px;
   min-height: 214px;
-  max-height: 348px;
-  overflow: hidden;
-  -webkit-mask-image: linear-gradient(to bottom, #000 88%, transparent 100%);
-  mask-image: linear-gradient(to bottom, #000 88%, transparent 100%);
   font-family: var(--mono);
   font-size: 0.72rem;
   line-height: 1.6;
@@ -2034,7 +2030,7 @@ main,
 .limit-col i { display: block; width: 100%; border-radius: 2px; }
 .limit-col .allow { background: color-mix(in srgb, var(--accent) 45%, transparent); }
 .limit-col .block { background: var(--accent); }
-.demo-stats { margin: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
+.demo-stats { margin: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px 8px; }
 .demo-stats div { display: grid; gap: 2px; }
 .demo-stats dt { font-family: var(--mono); font-size: 0.58rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--text-soft); }
 .demo-stats dd { margin: 0; font-family: var(--mono); font-size: 0.9rem; color: var(--text-strong); }
@@ -2078,10 +2074,10 @@ main,
 .featured-media img {
   display: block;
   width: 100%;
-  height: 100%;
-  min-height: 320px;
+  height: auto;
+  aspect-ratio: 16 / 10;
   object-fit: cover;
-  object-position: top center;
+  object-position: left top;
 }
 .featured-body {
   display: flex;
@@ -2107,7 +2103,7 @@ main,
   .featured-project { grid-template-columns: minmax(0, 1fr); }
   .featured-project.is-flipped .featured-media { order: 0; }
   .featured-media { border-right: 0; border-left: 0; border-bottom: 1px solid var(--border); }
-  .featured-media img { min-height: 0; aspect-ratio: 16 / 10; height: auto; }
+  .featured-media img { aspect-ratio: 16 / 10; }
   .featured-body { padding: 26px 22px 28px; }
 }
 .more-title { font-family: var(--mono); font-size: 0.68rem; letter-spacing: 0.18em; text-transform: uppercase; color: var(--text-soft); margin: 52px 0 18px; padding-top: 18px; border-top: 1px solid var(--border); }
@@ -2196,3 +2192,22 @@ main,
 .hero-person .availability .dot { width: 6px; height: 6px; border-radius: 50%; background: var(--accent); }
 
 .playground-placeholder { min-height: 520px; }
+
+/* QA round 1 */
+.featured-project[data-slug='delivery-tracking-app'] { grid-template-columns: minmax(0, 0.72fr) minmax(0, 1.28fr); }
+.featured-project[data-slug='delivery-tracking-app'] .featured-media img {
+  aspect-ratio: 4 / 3;
+  width: 100%;
+  height: auto;
+  object-fit: contain;
+  object-position: center;
+}
+@media (max-width: 900px) {
+  .hero-side { display: flex; flex-direction: column; }
+  .hero-person { order: -1; }
+}
+@media (max-width: 640px) {
+  .hero-actions { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 10px; }
+  .hero-actions .btn { width: 100%; justify-content: center; }
+  .hero-actions .btn-ghost { grid-column: 1 / -1; justify-content: flex-start; border-color: transparent; padding: 8px 2px; }
+}

@@ -9,9 +9,13 @@ import { EXCHANGES } from './transcripts'
 export default function Terminal() {
   const exchange = EXCHANGES[0]
   const lines = useMemo(() => {
-    const request = `$ curl -X ${exchange.method} https://short.local${exchange.path} \\\n    -H 'content-type: application/json' \\\n    -d '${exchange.requestBody ?? ''}'`
+    const request = `$ curl -X ${exchange.method} ${exchange.path} \\\n    -H 'content-type: application/json' \\\n    -d '${exchange.requestBody ?? ''}'`
     const status = `HTTP ${exchange.status} ${exchange.statusText} · ${exchange.durationMs} ms`
-    return [request, status, exchange.body]
+    const bodyLines = exchange.body.split('\n')
+    const shown = bodyLines.slice(0, 6).join('\n')
+    const rest = bodyLines.length - 6
+    const body = rest > 0 ? `${shown}\n  … ${rest} more lines, full response in the playground below` : shown
+    return [request, status, body]
   }, [exchange])
 
   const [step, setStep] = useState(0)

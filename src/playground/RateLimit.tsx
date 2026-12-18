@@ -73,7 +73,7 @@ export default function RateLimit() {
       </div>
 
       <label className="demo-slider">
-        <span>{perMinute} requests / minute</span>
+        <span>{perMinute} requests / minute · max 120</span>
         <input type="range" min={5} max={120} step={5} value={perMinute} onChange={(event) => setPerMinute(Number(event.target.value))} />
       </label>
 

@@ -1,4 +1,3 @@
-import { zodResolver } from '@hookform/resolvers/zod'
 import {
   ArrowRight,
   Building2,
@@ -15,14 +14,13 @@ import {
   X,
 } from 'lucide-react'
 import { Suspense, lazy, useEffect, useLayoutEffect, useRef, useState } from 'react'
-import { useForm } from 'react-hook-form'
 import { BrowserRouter, Link, Route, Routes, useLocation, useParams } from 'react-router-dom'
-import { z } from 'zod'
 import { useRevealMotion } from './motion'
 import HeroScene from './HeroScene'
 import ScrollOrbs from './ScrollOrbs'
 import Terminal from './playground/Terminal'
 const Playground = lazy(() => import('./playground/Playground'))
+const ContactForm = lazy(() => import('./ContactForm'))
 import './App.css'
 
 // Official brand marks, drawn from their published logo paths so the icons read as
@@ -98,7 +96,6 @@ const experience = [
     details: [
       'Training in data analysis, SQL, Power BI, DAX, and dashboard development.',
       'Focused on analytical thinking and data cleaning workflows.',
-      'Presented as a training experience rather than a primary career identity.',
     ],
   },
   {
@@ -503,15 +500,6 @@ const volunteerActivities: { org: string; role: string; description: string; per
 
 
 
-const contactSchema = z.object({
-  name: z.string().min(2, 'Please enter your name.'),
-  email: z.string().email('Please enter a valid email address.'),
-  subject: z.string().min(3, 'Please add a subject.'),
-  message: z.string().min(12, 'Please share a few more details.'),
-})
-
-type ContactFormValues = z.infer<typeof contactSchema>
-
 function ThemeToggle() {
   const [theme, setTheme] = useState<ThemeMode>(() => {
     if (typeof window === 'undefined') {
@@ -775,59 +763,6 @@ function Navbar() {
   )
 }
 
-function ContactForm() {
-  const [submitted, setSubmitted] = useState(false)
-  const {
-    register,
-    handleSubmit,
-    reset,
-    formState: { errors },
-  } = useForm<ContactFormValues>({
-    resolver: zodResolver(contactSchema),
-  })
-
-  const onSubmit = () => {
-    setSubmitted(true)
-    reset()
-  }
-
-  return (
-    <div className="contact-box">
-      <form onSubmit={handleSubmit(onSubmit)} className="contact-form" noValidate>
-        <div className="field-row">
-          <label>
-            <span>Name</span>
-            <input type="text" {...register('name')} placeholder="Your name" aria-invalid={Boolean(errors.name)} />
-            {errors.name && <small>{errors.name.message}</small>}
-          </label>
-          <label>
-            <span>Email</span>
-            <input type="email" {...register('email')} placeholder="your@email.com" aria-invalid={Boolean(errors.email)} />
-            {errors.email && <small>{errors.email.message}</small>}
-          </label>
-        </div>
-
-        <label>
-          <span>Subject</span>
-          <input type="text" {...register('subject')} placeholder="Project inquiry" aria-invalid={Boolean(errors.subject)} />
-          {errors.subject && <small>{errors.subject.message}</small>}
-        </label>
-
-        <label>
-          <span>Message</span>
-          <textarea {...register('message')} placeholder="Tell me about your project, role, or opportunity..." aria-invalid={Boolean(errors.message)} />
-          {errors.message && <small>{errors.message.message}</small>}
-        </label>
-
-        <button type="submit" className="btn btn-primary submit-btn">
-          Send Message <ArrowRight size={15} />
-        </button>
-        {submitted && <p className="form-success">Thanks! This frontend form is ready for email integration with your preferred backend or email provider.</p>}
-      </form>
-    </div>
-  )
-}
-
 function HomePage() {
   const [filter, setFilter] = useState('All')
   const gridRef = useRef<HTMLDivElement>(null)
@@ -917,7 +852,7 @@ function HomePage() {
             <span className="eyebrow">Computer Science Student | Backend Developer | Full Stack Developer</span>
             <h1>Mostafa Mahmoud</h1>
             <p className="hero-summary">
-              Building production-oriented backend and full-stack applications with real-world business logic, APIs, databases, authentication, and modern technologies.
+              I build the backend behind small products end to end: REST APIs, authentication and PostgreSQL schemas, with React interfaces on top.
             </p>
             <div className="hero-actions">
               <a href="#projects" className="btn btn-primary">
@@ -1283,7 +1218,9 @@ function HomePage() {
               </div>
             </div>
 
-            <ContactForm />
+            <Suspense fallback={<div className="contact-box contact-box-placeholder" aria-hidden="true" />}>
+              <ContactForm />
+            </Suspense>
           </div>
         </section>
       </main>
